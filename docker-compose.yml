@@ -21,6 +21,8 @@ services:
     environment:
       - PHP_FPM_USER=appuser
       - PHP_FPM_GROUP=appuser
+      - XDEBUG_MODE=debug
+      - XDEBUG_CONFIG=client_host=host.docker.internal
     healthcheck:
       test: ["CMD-SHELL", "php-fpm -t || exit 1"]
       interval: 10s

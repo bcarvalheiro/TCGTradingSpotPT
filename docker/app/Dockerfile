@@ -27,14 +27,14 @@ RUN apk add --no-cache \
         zip \
         opcache
 
-# Install redis extension (requires build tools)
+# Install redis and xdebug extensions (requires build tools)
 RUN apk add --no-cache --virtual .build-deps \
         autoconf \
         gcc \
         g++ \
         make \
-    && pecl install redis \
-    && docker-php-ext-enable redis \
+    && pecl install redis xdebug \
+    && docker-php-ext-enable redis xdebug \
     && apk del .build-deps
 
 # Copy custom PHP configuration
